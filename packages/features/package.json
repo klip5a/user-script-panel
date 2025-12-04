@@ -1,0 +1,17 @@
+{
+  "name": "@workspace/features",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "preact": "^10.27.2",
+    "@workspace/shared": "workspace:*"
+  }
+}

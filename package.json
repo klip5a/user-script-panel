@@ -1,0 +1,24 @@
+{
+  "name": "user-panel-app",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.24.0",
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "dev:ui": "turbo run playground --filter @workspace/ui-kit",
+    "dev:script": "turbo run dev --filter @workspace/automation",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "clean": "turbo run clean && rm -rf node_modules .turbo"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "terser": "^5.44.1",
+    "turbo": "^2.1.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=18",
+    "pnpm": ">=9.0.0"
+  }
+}
