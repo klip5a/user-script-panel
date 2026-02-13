@@ -12,9 +12,32 @@ class SortHighlight {
   constructor() {
     this.debouncedProcessAllRows = debounce(this.processAllRows.bind(this), 350);
   }
+
+  private getDocument(): Document | null {
+    // Проверяем, есть ли iframe с id="site-iframe"
+    const iframe = document.getElementById("site-iframe") as HTMLIFrameElement | null;
+    if (iframe) {
+      // Dev-режим: работаем с iframe.contentDocument
+      try {
+        const doc = iframe.contentDocument || iframe.contentWindow?.document || null;
+        if (!doc) {
+          console.warn("[SortHighlight] iframe.contentDocument is null");
+        }
+        return doc;
+      } catch (error) {
+        // Если нет доступа к iframe (cross-origin), возвращаем null
+        console.error("[SortHighlight] Cannot access iframe:", error);
+        return null;
+      }
+    }
+    // Production-режим: работаем с родительским document
+    return document;
+  }
+
   start() {
     if (this.enabled) return;
     this.enabled = true;
+
     this.initObservers();
 
     setTimeout(() => this.processAllRows(), 200);
@@ -29,18 +52,24 @@ class SortHighlight {
   }
 
   private initObservers() {
+    const doc = this.getDocument();
+    if (!doc) return;
+
     this.observer = new MutationObserver((mutations) => {
       let shouldProcess = false;
       for (const m of mutations) if (m.addedNodes.length) shouldProcess = true;
       if (shouldProcess) this.debouncedProcessAllRows();
     });
-    this.observer.observe(document.body, { childList: true, subtree: true });
+    this.observer.observe(doc.body, { childList: true, subtree: true });
   }
 
   private processAllRows() {
     if (!this.enabled) return;
 
-    const rows = document.querySelectorAll<HTMLElement>(".table-view__item.item[data-sort]");
+    const doc = this.getDocument();
+    if (!doc) return;
+
+    const rows = doc.querySelectorAll<HTMLElement>(".table-view__item.item[data-sort]");
     this.sortMap.clear();
 
     rows.forEach((row) => {
@@ -62,6 +91,9 @@ class SortHighlight {
   }
 
   private enhanceRow(row: HTMLElement, sortValue: number, isDuplicate: boolean) {
+    const doc = this.getDocument();
+    if (!doc) return;
+
     const isSuspicious = sortValue > this.SORT_THRESHOLD;
 
     let borderColor = "#34d399";
@@ -90,48 +122,67 @@ class SortHighlight {
     row.style.boxShadow = `inset 4px 0 0 ${borderColor}`;
     row.style.backgroundColor = bgColor;
 
-    const targetContainer =
-      row.querySelector(".item_check_name") || row.querySelector(".item_info");
+    const codeProductEl = row.querySelector(".codeProduct") as HTMLElement;
 
+    let wrapper = row.querySelector(".sort-highlight-wrapper") as HTMLElement;
     let badge = row.querySelector(".sort-highlight-badge") as HTMLElement;
 
-    if (!badge && targetContainer) {
-      badge = document.createElement("div");
+    // Создаём flex-контейнер при первом запуске
+    if (!wrapper && codeProductEl) {
+      wrapper = doc.createElement("span");
+      wrapper.className = "sort-highlight-wrapper";
+      Object.assign(wrapper.style, {
+        display: "inline-flex",
+        alignItems: "center",
+        gap: "6px",
+      });
+      codeProductEl.insertAdjacentElement("afterend", wrapper);
+      wrapper.appendChild(codeProductEl);
+    }
+
+    if (!badge && wrapper) {
+      badge = doc.createElement("span");
       badge.className = "sort-highlight-badge";
-      targetContainer.appendChild(badge);
+      wrapper.appendChild(badge);
     }
 
     if (badge) {
-      badge.textContent = `seo_sort: ${sortValue}${isDuplicate ? " (copy)" : ""}`;
+      badge.textContent = `seo:${sortValue}${isDuplicate ? " ⚠" : ""}`;
 
       Object.assign(badge.style, {
-        display: "inline-block",
-        fontSize: "10px",
-        fontWeight: "bold",
-        fontFamily: "monospace",
+        fontSize: "9px",
+        fontWeight: "600",
+        fontFamily: "system-ui, sans-serif",
         color: badgeColor,
         backgroundColor: badgeBg,
-        padding: "2px 6px",
-        borderRadius: "4px",
-        marginTop: "4px",
+        padding: "1px 4px",
+        borderRadius: "3px",
         border: `1px solid ${badgeBorder}`,
-        cursor: "help",
-        position: "relative",
-        zIndex: "10",
-        marginLeft: "8px",
+        whiteSpace: "nowrap",
       });
 
-      badge.title = `Sort: ${sortValue}. Status: ${statusText}`;
+      badge.title = `seo_sort: ${sortValue}${isDuplicate ? " (duplicate)" : ""} | ${statusText}`;
     }
   }
 
   private cleanup() {
-    document.querySelectorAll(".table-view__item.item").forEach((row) => {
+    const doc = this.getDocument();
+    if (!doc) return;
+
+    doc.querySelectorAll(".table-view__item.item").forEach((row) => {
       const el = row as HTMLElement;
       el.style.boxShadow = "";
       el.style.backgroundColor = "";
     });
-    document.querySelectorAll(".sort-highlight-badge").forEach((el) => el.remove());
+
+    // Восстанавливаем codeProduct из wrapper и удаляем wrapper
+    doc.querySelectorAll(".sort-highlight-wrapper").forEach((wrapper) => {
+      const codeProduct = wrapper.querySelector(".codeProduct");
+      if (codeProduct) {
+        wrapper.insertAdjacentElement("afterend", codeProduct);
+      }
+      wrapper.remove();
+    });
   }
 }
 
