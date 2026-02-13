@@ -22,10 +22,10 @@ export function WindowWrapper({
 
   return (
     <>
-      <div className="fixed inset-0 z-[98] pointer-events-auto bg-transparent" onClick={onClose} />
-      <div className={`fixed z-[99] pointer-events-auto ${placementClasses[placement]}`}>
+      <div className="fixed inset-0 z-4650 pointer-events-none bg-transparent" onClick={onClose} />
+      <div className={`fixed z-4600 pointer-events-auto ${placementClasses[placement]}`}>
         <div
-          className="w-64 rounded-xl border border-neutral-700/60 bg-neutral-800/80 backdrop-blur-xl shadow-2xl 
+          className="w-64 rounded-xl border border-neutral-700/60 bg-neutral-800/80 backdrop-blur-xl shadow-2xl
 flex flex-col"
         >
           <div className="flex items-center justify-between p-3 border-b border-neutral-700/60">

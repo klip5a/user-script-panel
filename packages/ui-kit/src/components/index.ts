@@ -1,3 +1,11 @@
-export { FeaturesList, MiniLauncher, PanelShell, PlacementChip, WindowWrapper } from "./layout";
+export {
+  FeaturesList,
+  MiniLauncher,
+  PanelShell,
+  PlacementChip,
+  SelectHelperWindow,
+  UserPanel,
+  WindowWrapper,
+} from "./layout";
 
-export { Toggle, IconButton } from "./primitives";
+export { Toggle, IconButton, SearchInput } from "./primitives";
