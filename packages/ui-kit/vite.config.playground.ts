@@ -15,6 +15,9 @@ export default defineConfig({
       "@workspace/features": path.resolve(__dirname, "../features"),
     },
   },
+  optimizeDeps: {
+    include: ["@workspace/shared", "@workspace/features"],
+  },
   server: {
     port: 3000,
     host: "0.0.0.0",

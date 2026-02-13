@@ -91,3 +91,6 @@ dist/
 *.code-workspace
 
 .roo
+
+# Local userscript configs (site-specific matches)
+**/userscript.config.local.ts

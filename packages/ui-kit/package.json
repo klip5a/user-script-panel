@@ -10,7 +10,7 @@
     "playground": "vite --config ./vite.config.playground.ts",
     "build": "vite build && tsc --emitDeclarationOnly",
     "typecheck": "tsc --noEmit",
-    "clean": "rm -rf dist .turbo"
+    "clean": "rm -rf dist"
   },
   "dependencies": {
     "@workspace/shared": "workspace:*",
