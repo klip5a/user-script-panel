@@ -1,16 +1,20 @@
 import { render } from "preact";
 import { App } from "./App";
 
-// 🔥 Импорт стилей из ui-kit как строку
-import styleText from "../../../ui-kit/src/style.css?inline";
-
-console.log("Injected Styles:", styleText);
+// Импорт стилей из ui-kit как строку
+import styleText from "@workspace/ui-kit/style.css?inline";
 
 const MOUNT_ID = "userScriptPanel-root";
 
 function injectPanel() {
   const host = document.createElement("div");
   host.id = MOUNT_ID;
+  host.style.position = "fixed";
+  host.style.top = "0";
+  host.style.left = "0";
+  host.style.width = "0";
+  host.style.height = "0";
+  host.style.zIndex = "5000";
   document.body.appendChild(host);
 
   const shadow = host.attachShadow({ mode: "open" });
