@@ -1,1 +1,1 @@
-export type ActiveWindow = "settings" | "styles" | "enhancements" | null;
+export type ActiveWindow = "settings" | "styles" | "enhancements" | "selectHelper" | null;
