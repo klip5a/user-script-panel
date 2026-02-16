@@ -8,6 +8,7 @@
     "dev:ui": "pnpm --filter @workspace/ui-kit playground",
     "dev:script": "pnpm --filter @workspace/automation dev",
     "build": "pnpm -r build",
+    "analyze": "pnpm --filter @workspace/automation analyze",
     "typecheck": "pnpm -r typecheck",
     "clean": "pnpm -r clean && rm -rf node_modules"
   },

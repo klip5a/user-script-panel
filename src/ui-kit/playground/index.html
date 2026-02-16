@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI Kit Playground</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    #site-iframe {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      z-index: 1;
+    }
+
+    #app {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: transparent;
+    }
+
+    #app>button,
+    #app>input,
+    #app>.interactive {
+      pointer-events: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Placeholder iframe for target site during development -->
+  <div id="app" data-theme="dark"></div>
+
+  <iframe id="site-iframe" src="https://cnc1.ru"></iframe>
+
+
+  <script type="module" src="./main.tsx"></script>
+</body>
+
+</html>

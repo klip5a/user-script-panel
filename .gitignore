@@ -5,10 +5,15 @@ package-lock.json
 yarn.lock
 
 # Build outputs
-dist/
 build/
 *.tsbuildinfo
 .turbo/
+
+# Игнорируем dist внутри src
+src/**/dist/
+
+# Корневой dist
+dist/
 
 # IDE & Editor
 .vscode/
@@ -76,7 +81,6 @@ temp/
 desktop.ini
 
 # Preact/Vite specific
-dist/
 .vite/
 
 # Optional npm cache
@@ -94,3 +98,11 @@ dist/
 
 # Local userscript configs (site-specific matches)
 **/userscript.config.local.ts
+
+# Временно игнорируем документацию
+README.md
+docs/features-guide.md
+
+
+plans
+-p

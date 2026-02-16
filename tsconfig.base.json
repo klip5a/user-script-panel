@@ -17,9 +17,9 @@
     "skipLibCheck": true,
 
     "paths": {
-      "@workspace/ui-kit": ["./packages/ui-kit/src"],
-      "@workspace/shared": ["./packages/shared"],
-      "@workspace/features": ["./packages/features"]
+      "@workspace/ui-kit": ["./src/ui-kit/src"],
+      "@workspace/shared": ["./src/shared"],
+      "@workspace/features": ["./src/features"]
     }
   }
 }
