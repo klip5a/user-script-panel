@@ -27,4 +27,4 @@ export interface SelectScanOptions {
 }
 
 /** Дефолтный паттерн для поиска select'ов свойств Битрикс */
-export const DEFAULT_SELECT_PATTERN = /UF_PROPS_PRODUCT_DETAIL_T\[(\d+)\]\[VALUE\]/;
+export const DEFAULT_SELECT_PATTERN = /UF_PROPS_PRODUCT(?:_DETAIL)?_T\[(\d+)\]\[VALUE\]/;
